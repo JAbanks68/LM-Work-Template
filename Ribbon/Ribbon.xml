@@ -1,0 +1,113 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+    <!-- Location of the CustomRibbon file
+ 
+    Windows: C:
+    Mac: /Users/johnbanks/Library/Group Containers/UBF8T346G9.Office/User Content.localized/Add-Ins.localized
+    For EXCEL - need to add (control As IRibbonControl) to the SUB() heading
+    e.g "Sub DOORS(control As IRibbonControl)"
+    Macros MUST be stored within a MODULE within the CustomRibbon.xlam file. *** -->
+    <ribbon>
+        <tabs>
+            <tab id="MyCustomTab" label="LM Excel Tools">
+                <group id="customGroup1" label="Worksheets">
+                    <splitButton id="mySplitButton1" size="large">
+                        <button id="Btn1" image="worksheet" label="Sheets" supertip="Format different worksheet types." onAction="myBlank"/>
+                            <menu id="myMenu1" itemSize="large">
+                                <button id="Btn2" label="Cover Sheet"  onAction="FrontCover" image="wksFrontCover" description="Insert a Cover Sheet and Issue Record."/>
+                                <button id="Btn39" label="Remove Cover"  onAction="RemoveCover" image="wksFrontCoverRemove" description="Remove Cover Sheet and Issue Record."/>
+                                <button id="Btn3" label="Worksheet Set-up"  onAction="worksheetsetup" image="wksSetup" description="Configures a standard Worksheet." />
+                                <button id="Btn4" label="Worksheet JIRA"  onAction="WorksheetJIRA" image="wksJira" description="Configures a Worksheet from a JIRA export."/>  
+                                <button id="Btn5" label="Worksheet Doors"  onAction="WorksheetDoors" image="wksDoors" description="Configures a Worksheet from a Doors export."/>
+                                <button id="Btn40" label="Safe Email"  onAction="SafeSendDocument" image="wksSafeEmail" description="Creates an Email with a '.XLSX' formatted file, safe to email."/>
+                                <button id="Btn6" label="About"  onAction="About" image="wksAbout" description="Provides information about the Macros in this document."/>
+                            </menu>
+                    </splitButton>
+                </group>
+        
+                <group id="customGroup2" label="Highlight">
+                    <splitButton id="mySplitButton2" size="large">
+                        <button id="Btn7" image="highlight" label="Highlight" supertip="Selection of Highlighting facilities." onAction="myBlank"/>
+                            <menu id="myMenu2" itemSize="large">
+                                <button id="Btn8" label="Highlight Worksheet"  onAction="HighlightKeyword" image="wksHighKeyword" description="Highlight a specific keyword."/>
+                                <button id="Btn9" label="Highlight Doors"  onAction="SearchDoorsKeywords" image="wksDoorsKeyword" description="Highlight Doors keywords within a column."/>
+                                <button id="Btn10" label="Highlight Range"  onAction="HighlightRange" image="wksHighRange" description="Highlight a specific keyword within a user defined range."/>
+                            </menu>
+                    </splitButton>
+                </group>
+        
+                <group id="customGroup3" label="Extract">
+                    <splitButton id="mySplitButton3" size="large">
+                        <button id="Btn11" image="extract" label="Extract" supertip="Manipulate Notes and Comments." onAction="myBlank"/>
+                            <menu id="myMenu3" itemSize="large">
+                                <button id="Btn12" label="Notes Extract"  onAction="NotesExtract" image="wksNotesExtract" description="Extract Worksheet Notes from Worksheet."/>
+                                <button id="Btn13" label="Notes Delete"  onAction="NotesDelete" image="wksNotesDelete" description="Delete Worksheet Notes from Worksheet."/>
+                                <button id="Btn14" label="Comments Extract"  onAction="CommentsExtract" image="wksCommExtract" description="Extract Worksheet Comments from Worksheet."/>
+                                <button id="Btn15" label="Comments Delete"  onAction="CommentsDelete" image="wksCommDelete" description="Delete Worksheet Comments from Worksheet."/>
+                            </menu>
+                    </splitButton>
+                </group>
+        
+                <group id="customGroup4" label="Append">
+                    <splitButton id="mySplitButton4" size="large">
+                        <button id="Btn16" image="append" label="Append" supertip="Facilities to Highlight Worksheet Data." onAction="myBlank"/>
+                            <menu id="myMenu4" itemSize="large">
+                                <button id="Btn17" label="Append Left"  onAction="AppendLeft" image="wksAppLeft" description="Append text to the Left of selected data."/>
+                                <button id="Btn18" label="Append Right"  onAction="AppendRight" image="wksAppRight" description="Append text to the Right of selected data."/>
+                                <button id="Btn19" label="Merge to One Cell"  onAction="MergeCell" image="wksMergeCell" description="Merge two cells to one cell."/>
+                                <button id="Btn20" label="Link To Cell"  onAction="CellLink" image="wksCellLink" description="Insert a hyperlink to a selected cell." />
+                                <button id="Btn21" label="Insert User"  onAction="DateStamp" image="wksDateStamp" description="Insert Name and date to a cell."/>
+                                <button id="Btn22" label="Text To Rows"  onAction="TextToRows" image="wksTextToRows" description="Separate comma delimited data on to new rows."/>
+                            </menu>
+                    </splitButton>
+                </group>
+        
+                <group id="customGroup5" label="Delete">
+                    <splitButton id="mySplitButton5" size="large">
+                        <button id="Btn23" image="delete" label="Delete" supertip="Facilities to delete Row Information." onAction="myBlank"/>
+                            <menu id="myMenu5" itemSize="large">
+                                <button id="Btn24" label="Blank Rows Delete"  onAction="RowsBlankDelete" image="wksRowsBlank" description="Delete all Blank Rows on the worksheet."/>
+                                <button id="Btn25" label="Line Break Delete"  onAction="RemoveLineBreaks" image="wksRemoveLineBreaks" description="Remove Line Breaks from selection."/>
+                                <button id="Btn26" label="Row Delete"  onAction="RowsDelete" image="wksRowsDelete" description="Delete Rows using a specific keyword."/>
+                            </menu>
+                    </splitButton>
+                </group>
+        
+                <group id="customGroup6" label="Colour">
+                    <splitButton id="mySplitButton6" size="large">
+                        <button id="Btn27" image="colour" label="Colour" supertip="Different Highlight Functions." onAction="myBlank"/>
+                            <menu id="myMenu6" itemSize="large">
+                                <button id="Btn28" label="Green Fill"  onAction="HighlightGreen" image="wksHighGreen" description="Fills selected cell Green."/>
+                                <button id="Btn29" label="Red Fill"  onAction="HighlightRed" image="wksHighRed" description="Fills selected cell Red."/>
+                                <button id="Btn30" label="Orange Fill"  onAction="HighlightOrange" image="wksHighOrange" description="Fills selected cell Orange."/>
+                                <button id="Btn31" label="Yellow Fill"  onAction="HighlightYellow" image="wksHighYellow" description="Fills selected cell Yellow."/>
+                                <button id="Btn32" label="Clear Fill"  onAction="HighlightClear" image="wksHighClear" description="Clears selected cell of any colour."/>
+                            </menu>
+                    </splitButton>
+                </group>
+        
+                <group id="customGroup7" label="Display">
+                    <splitButton id="mySplitButton7" size="large">
+                        <button id="Btn33" image="display" label="Display" supertip="Manipulate Data on display." onAction="myBlank"/>
+                            <menu id="myMenu7" itemSize="large">
+                                <button id="Btn34" label="Zoom Display"  onAction="WorksheetZoom" image="wksZoom" description="Zoom to worksheet contents."/>
+                                <button id="Btn35" label="Fixed Font"  onAction="FixedFont" image="wksFixedFont" description="Configure selected column to fixed width font."/>
+                                <button id="Btn36" label="AutoFit Columns"  onAction="worksheetAutofit" image="wksAutofit" description="Autofit worksheet columns."/>
+                                <button id="Btn37" label="Row Up"  onAction="rowUp" image="wksUp" description="Moves the selected Row Up."/>
+                                <button id="Btn38" label="Row Down"  onAction="rowDown" image="wksDown" description="Moves the selected Row Down."/>
+                            </menu>
+                    </splitButton>
+                </group>
+
+                <group id="customGroup8" label="Additional">
+                    <button idMso="FunctionWizard" size="large" />
+                    <button idMso="SxNewPivotChartAndTable" size="large" />
+                </group>
+
+                    <group idMso="GroupFont"/>
+                    <group idMso="GroupAlignmentExcel"/> 
+                    <group idMso="GroupClipboard"/> 
+                    <group idMso="GroupSortFilter"/> 
+            </tab>
+        </tabs>
+    </ribbon>
+</customUI>

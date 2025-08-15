@@ -1,0 +1,74 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+	<!-- Location of the CustomRibbon file
+
+	Windows: C:
+
+	Mac: /Users/johnbanks/Library/Group Containers/UBF8T346G9.Office/User Content.localized/Add-Ins.localized
+
+	For EXCEL - need to add (control As IRibbonControl) to the SUB() heading
+	e.g "Sub DOORS(control As IRibbonControl)"
+
+	Macros MUST be stored within a MODULE within the CustomRibbon.xlam file. *** -->
+	
+	<ribbon>
+		<tabs> 
+			<tab id="customTab" label="LM Template" insertAfterMso="Help">
+					
+				<group id="CustGrp1" label="Worksheet" >
+					<button id="customButton1" label="Doors Set-up" size="large" onAction="Worksheet_Doors" image="doors" />	
+					<button id="customButton2" label="PTRB Set-up" size="large" onAction="Worksheet_PTRB" image="ptrb" />
+					<button id="customButton3" label="Worksheet Set-up" size="large" onAction="Worksheet_Setup" image="worksheet" />
+					<button id="customButton4" label="Jira Set-up" size="large" onAction="Worksheet_JIRA" image="jira" />
+					<button id="customButton5" label="Front Cover" size="large" onAction="Front_Cover" image="front" />
+				</group>	
+					
+				<group id="CustGrp2" label="Notes" >		
+					<button id="customButton6" label="Notes Extract" size="large" onAction="Notes_Extract" image="note_extract" />
+					<button id="customButton7" label="Notes Delete" size="large" onAction="Notes_Delete" image="note_delete" />
+					<button id="customButton8" label="Comments Extract" size="large" onAction="Comments_Extract" image="comment_extract" />
+					<button id="customButton9" label="Comments Delete" size="large" onAction="Comments_Delete" image="comment_delete" />
+				</group>
+
+				<group id="CustGrp3" label="Append" >
+					<button id="customButton10" label="Append Left" size="large" onAction="Append_Left" image="append_left" />
+					<button id="customButton11" label="Append Right" size="large" onAction="Append_Right" image="append_right" />
+					<button id="customButton12" label="Merge to One Cell" size="large" onAction="Merge_Cell" image="merge_cell" />
+				</group>
+
+				<group id="CustGrp4" label="Remove" >
+					<button id="customButton13" label="Blank Rows Delete" size="large" onAction="Rows_Blank_Delete" image="del_blank" />
+					<button id="customButton14" label="Line Break Delete" size="large" onAction="Remove_Line_Breaks" image="line_break" />
+					<button id="customButton15" label="Row Delete" size="large" onAction="Rows_Delete" image="row_delete" />
+				</group>
+
+				<group id="CustGrp5" label="Highlight" >
+                    <button id="customButton16" label="Highlight Keyword" size="large" onAction="Highlight_Keyword" image="highlight_all" />
+					<button id="customButton17" label="Green Fill" size="large" onAction="Highlight_Green" image="green" />
+					<button id="customButton18" label="Red Fill" size="large" onAction="Highlight_Red" image="red" />
+                    <button id="customButton19" label="Orange Fill" size="large" onAction="Highlight_Orange" image="orange" />
+					<button id="customButton20" label="Yellow Fill" size="large" onAction="Highlight_Yellow" image="yellow" />
+					<button id="customButton21" label="Clear Fill" size="large" onAction="Highlight_Clear" image="clear_fill" />
+					<button id="customButton22" label="Highlight Range" size="large" onAction="Highlight_Range" image="highlight_range" />
+					<button id="customButton23" label="Zoom Display" size="large" onAction="Worksheet_Zoom" image="zoom" />
+					<button id="customButton24" label="Fixed Font" size="large" onAction="Fixed_Font" image="font"/>
+					<button id="customButton31" label="AutoFit Columns" size="large" onAction="Worksheet_Autofit" image="autofit"/>
+				</group>
+
+                <group id="CustGrp6" label="Functions" >
+					<button id="customButton25" label="VLook-up" size="large" onAction="VLookup" image="vlookup"/>
+					<button id="customButton26" label="Text To Rows" size="large" onAction="Text_To_Rows" image="text2rows" />
+					<button id="customButton27" label="Pivot Chart" size="large" onAction="Pivot_Tool" image="pivot" />
+					<button id="customButton28" label="XLook-up" size="large" onAction="XLookup" image="vlookup"/>
+					<button id="customButton29" label="Copy Sheets" size="large" onAction="Worksheets_Copy" image="wkscopy"/>
+					<button id="customButton30" label="Delete Sheets" size="large" onAction="Worksheet_Delete" image="wksdelete"/>
+					<button id="customButton34" label="Protect Sheets" size="large" onAction="Worksheet_Protection" image="protection"/>
+					<button id="customButton35" label="Insert User" size="large" onAction="Date_Stamp" image="user"/>
+				</group>
+
+				<group id="CustGrp7" label="About" >
+					<button id="customButton32" label="About" size="large" onAction="About" image="about" />
+				</group>
+			</tab>
+		</tabs>
+	</ribbon>
+</customUI>

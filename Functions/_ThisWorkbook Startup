@@ -1,0 +1,4 @@
+Private Sub Workbook_Open()
+    ' Place within 'This Worksheet'
+    Application.Caption = "Developed by J A Banks"
+End Sub
